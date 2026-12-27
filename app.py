@@ -1,5 +1,6 @@
 import streamlit as st
 
+from src.chat import mostrar_chat
 from src.metricas import carregar_dados
 from src.painel import mostrar_painel
 
@@ -19,5 +20,4 @@ menu = st.sidebar.radio("Menu", ["Painel", "Conversar com os dados"])
 if menu == "Painel":
     mostrar_painel(df)
 else:
-    st.title("Conversar com os dados")
-    st.info("O chat entra na Parte 3.")
+    mostrar_chat(df)
