@@ -15,16 +15,22 @@ FUNCOES = {
     "clientes_unicos": metricas.clientes_unicos,
     "taxa_cancelamento": metricas.taxa_cancelamento,
     "receita_por_mes": receita_mensal,
+    "receita_por_periodo": metricas.receita_por_periodo,
 }
 
 
-def descrever(nome: str, descricao: str) -> dict:
+def descrever(nome: str, descricao: str, parametros: dict | None = None) -> dict:
+    parametros = parametros or {}
     return {
         "type": "function",
         "function": {
             "name": nome,
             "description": descricao,
-            "parameters": {"type": "object", "properties": {}},
+            "parameters": {
+                "type": "object",
+                "properties": parametros,
+                "required": list(parametros),
+            },
         },
     }
 
@@ -56,6 +62,23 @@ FERRAMENTAS = [
         "receita_por_mes",
         "Receita em reais de cada mês. Use para comparar meses ou "
         "achar o melhor e o pior mês.",
+    ),
+    descrever(
+        "receita_por_periodo",
+        "Receita em reais e quantidade de pedidos concluídos entre duas "
+        "datas. Use para trimestre, semestre, quinzena ou qualquer "
+        "intervalo de dias. Os dados são de 2025: se a pergunta não "
+        "disser o ano, use 2025.",
+        {
+            "inicio": {
+                "type": "string",
+                "description": "Primeiro dia, no formato AAAA-MM-DD",
+            },
+            "fim": {
+                "type": "string",
+                "description": "Último dia, no formato AAAA-MM-DD",
+            },
+        },
     ),
 ]
 

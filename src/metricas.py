@@ -41,6 +41,19 @@ def taxa_cancelamento(df: pd.DataFrame) -> float:
 def receita_por_mes(df: pd.DataFrame) -> pd.DataFrame:
     return concluidos(df).groupby("mes", as_index=False)["receita"].sum().round(2)
 
+def receita_por_periodo(df: pd.DataFrame, inicio: str, fim: str) -> dict:
+    data_inicio = pd.to_datetime(inicio, format="%Y-%m-%d")
+    data_fim = pd.to_datetime(fim, format="%Y-%m-%d")
+    if data_inicio > data_fim:
+        raise ValueError("A data de início é maior que a data de fim.")
+
+    periodo = df[df["data"].between(data_inicio, data_fim)]
+    return {
+        "inicio": inicio,
+        "fim": fim,
+        "receita": receita_total(periodo),
+        "pedidos": total_pedidos(periodo),
+    }
 
 if __name__ == "__main__":
     df = carregar_dados()
@@ -50,3 +63,4 @@ if __name__ == "__main__":
     print("Clientes únicos:     ", clientes_unicos(df))
     print("Taxa de cancelamento:", taxa_cancelamento(df))
     print(receita_por_mes(df))
+    print(receita_por_periodo(df, "2025-01-01", "2025-03-31"))
